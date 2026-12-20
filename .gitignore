@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+nightfall.db
+nightfall.db-shm
+nightfall.db-wal
+*.db
+*.db-shm
+*.db-wal

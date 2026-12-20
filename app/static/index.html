@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIGHTFALL · Authentication Security Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z' fill='%230b1220' stroke='%2338bdf8' stroke-width='1.6'/%3E%3Cpath d='M9 12l2.2 2.2L15.5 9.5' fill='none' stroke='%23a3e635' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/dashboard">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5l7.5 3.7v5.6c0 4.6-3.1 7.9-7.5 9.7-4.4-1.8-7.5-5.1-7.5-9.7V6.2z"/>
+            <path d="M9 12l2.2 2.2L15.2 9.6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NIGHTFALL</span>
+          <span class="brand-sub">Auth security lab</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a class="nav-item" data-nav="dashboard" href="#/dashboard">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" data-nav="assessments" href="#/assessments">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+          <span>Assessments</span>
+        </a>
+        <a class="nav-item" data-nav="lab" href="#/lab">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+          <span>Lab target</span>
+        </a>
+        <a class="nav-item" data-nav="accounts" href="#/accounts">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.6 20c.8-3.4 3.2-5 6.4-5s5.6 1.6 6.4 5"/><circle cx="17.4" cy="9" r="2.4"/><path d="M16.6 15.1c2.5.3 4.2 1.6 4.9 3.9"/></svg>
+          <span>Synthetic accounts</span>
+        </a>
+        <a class="nav-item" data-nav="dictionaries" href="#/dictionaries">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15.5H6.5A2.5 2.5 0 004 21z"/><path d="M8 7.5h7M8 11h5"/></svg>
+          <span>Dictionaries</span>
+        </a>
+        <a class="nav-item" data-nav="telemetry" href="#/telemetry">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Telemetry</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="scope-note">
+          <span class="scope-dot"></span>
+          <div>
+            <div class="scope-title">Local simulation only</div>
+            <div class="scope-sub">All accounts and credentials are synthetic. No external system is contacted.</div>
+          </div>
+        </div>
+        <div class="version">NIGHTFALL v1.0.0</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-title" id="page-title">Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <span class="env-chip"><span class="env-dot"></span>Lab · local target</span>
+          <button class="btn primary" onclick="nfNewAssessment()">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            New assessment
+          </button>
+        </div>
+      </header>
+      <main id="view" class="view">
+        <div class="loading">Loading NIGHTFALL…</div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
